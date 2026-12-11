@@ -2,6 +2,7 @@
 <manifest>
   <remote  name="aosp" fetch="https://android.googlesource.com/" review="https://android-review.googlesource.com/"/>
   <remote name="rise" fetch="https://github.com/riseproject-dev/"/>
+  <remote name="dc" fetch="https://github.com/DC-DeepComputing/"/>
   <default revision="main-kernel" remote="aosp" sync-j="4"/>
 
   <superproject name="kernel/superproject" remote="aosp" revision="common-android-mainline"/>
@@ -83,7 +84,7 @@
   <project revision="317f01f3deebab8f1e0630e7bd905209e1e4e6b6" upstream="main-kernel" path="prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9" name="platform/prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9" clone-depth="1" />
   <project revision="ab74f226c9b41ae7a1084318c8bf8efbb6597588" upstream="u-boot-mainline" path="u-boot" name="platform/external/u-boot" />
   <remove-project name="kernel/common" />
-  <project path="common" name="android_kernel_common" remote="rise" revision="android-mainline-spacemit"/>
+  <project path="common" name="k3-android_kernel_common" remote="dc" revision="fml13v05-android17"/>
 
   <remove-project name="kernel/devices/google/raviole" />
   <project path="devices/rise" name="android_kernel_device" remote="rise" revision="android-17">
