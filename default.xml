@@ -1136,7 +1136,7 @@
   <!-- RISE display composer with preferred-mode and external sRGB fixes. -->
   <remove-project name="platform/external/drm_hwcomposer" />
   <project path="external/drm_hwcomposer" name="k3-android_external_drm_hwcomposer"
-           remote="dc" revision="fml13v05-android17" groups="drm_hwcomposer,pdk-fs" />
+           remote="dc" revision="fml13v05-android17-mk" groups="drm_hwcomposer,pdk-fs" />
 
   <!-- Generic audio, thermal and USB HALs share one repository. -->
   <project path="hardware/generic" name="android_generic_hal" groups="device,pdk" remote="rise" revision="android-17" />
@@ -1168,7 +1168,7 @@
   <project path="build/blueprint" name="android_build_blueprint" groups="pdk,tradefed" remote="rise" revision="android-17" />
 
   <!-- SpacemiT K3 and Alibaba A210 devices, kernel prebuilts and firmware. -->
-  <project path="device/rise" name="k3-android_device_rise" groups="device,pdk" remote="dc" revision="fml13v05-android17" />
+  <project path="device/rise" name="k3-android_device_rise" groups="device,pdk" remote="dc" revision="fml13v05-android17-mk" />
   <project path="vendor/rise" name="android_vendor_rise" groups="device,pdk" remote="rise" revision="android-17" />
 
   <!-- repo does not fetch Git LFS payloads, so a fresh checkout keeps the
