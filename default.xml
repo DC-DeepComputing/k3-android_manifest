@@ -1169,7 +1169,7 @@
 
   <!-- SpacemiT K3 and Alibaba A210 devices, kernel prebuilts and firmware. -->
   <project path="device/rise" name="k3-android_device_rise" groups="device,pdk" remote="dc" revision="fml13v05-android17-mk" />
-  <project path="vendor/rise" name="android_vendor_rise" groups="device,pdk" remote="rise" revision="android-17" />
+  <project path="vendor/rise" name="k3-android_vendor_rise" groups="device,pdk" remote="dc" revision="fml13v05-android17" />
 
   <!-- repo does not fetch Git LFS payloads, so a fresh checkout keeps the
        WebView APK as its pointer text and signapk fails on it. The hook in
