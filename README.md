@@ -18,7 +18,7 @@ Derived from [`DC-DeepComputing/k3-android_manifest`](https://github.com/DC-Deep
 | --- | --- | --- |
 | `default.xml` | `android` | Stock AOSP `android17-release` (1090 projects) |
 | `kernel-eswin.xml` | `kernel_p550` | Kleaf deps + `kernel/common` `android-mainline-riscv64` |
-| `bootloader-eswin.xml` | `bootloaders_p550` | ESWIN U-Boot `release-EIC7X-2026.06`, OpenSBI `opensbi-1.3-EIC7X` |
+| `bootloader-eswin.xml` | `bootloaders_p550` | U-Boot upstream `v2026.10`, OpenSBI `opensbi-1.3-EIC7X` |
 
 ## Step 1 checkout
 
