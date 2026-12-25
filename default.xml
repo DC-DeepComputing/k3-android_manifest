@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
 
-  <!-- The AOSP remote is spelled out in full: this manifest does not live in
-       android.googlesource.com, so upstream's relative fetch=".." would
-       resolve against the RISE remote instead. -->
+  <!-- ESWIN P550 Android 17 manifest, derived from
+       DC-DeepComputing/k3-android_manifest (fml13v05-android17).
+       The AOSP remote is spelled out in full so upstream's relative
+       fetch=".." does not resolve against the eswin remote. -->
   <remote name="aosp"
     fetch="https://android.googlesource.com/"
     review="https://android-review.googlesource.com/" />
-  <remote name="rise" fetch="https://github.com/riseproject-dev/" />
+  <remote name="eswin" fetch="https://github.com/eswincomputing/" />
   <remote name="dc" fetch="https://github.com/DC-DeepComputing/" />
   <default revision="android17-release"
            remote="aosp"
@@ -620,7 +621,7 @@
   <project path="external/xz-java" name="platform/external/xz-java" groups="pdk" />
   <project path="external/XNNPACK" name="platform/external/XNNPACK" groups="pdk" />
   <project path="external/yapf" name="platform/external/yapf" groups="vts,projectarch,pdk" />
-  <project path="external/zlib" name="android_external_zlib" groups="pdk" remote="rise" revision="android-17" />
+  <project path="external/zlib" name="platform/external/zlib" groups="pdk" />
   <project path="external/zopfli" name="platform/external/zopfli" groups="pdk" />
   <project path="external/zstd" name="platform/external/zstd" groups="pdk" />
   <project path="external/zucchini" name="platform/external/zucchini" groups="pdk" />
@@ -1126,53 +1127,11 @@
 
 
   <!-- ==================================================================
-       RISE RISC-V BSP overrides (Android 17)
+       ESWIN P550 Android 17 BSP (step 1: base repositories)
 
-       Every fork of an upstream AOSP project is wired as
-       <remove-project> + a new <project remote="rise"> appended here,
-       never by editing the upstream <project> line in place.
+       RISE / K3-specific forks and device/rise, vendor/rise are removed.
+       ESWIN board placeholders (device/eswin, vendor/eswin) are wired
+       locally via .repo/local_manifests/eswin_local.xml.
        ================================================================== -->
 
-  <!-- RISE display composer with preferred-mode and external sRGB fixes. -->
-  <remove-project name="platform/external/drm_hwcomposer" />
-  <project path="external/drm_hwcomposer" name="k3-android_external_drm_hwcomposer"
-           remote="dc" revision="fml13v05-android17" groups="drm_hwcomposer,pdk-fs" />
-
-  <!-- Generic audio, thermal and USB HALs share one repository. -->
-  <project path="hardware/generic" name="android_generic_hal" groups="device,pdk" remote="rise" revision="android-17" />
-
-  <!-- Realtek WiFi HAL: supplies libwifi-hal-rtk, which BOARD_WLAN_DEVICE :=
-       realtek resolves to. The history carries the DC-DeepComputing-android
-       platform-hardware-realtek import, then our own commits: the pruning to
-       wlan/wifi_hal only, and the include fixes needed to build against the
-       current AOSP headers. Not a fork of an upstream AOSP project, so no
-       remove-project. -->
-  <project path="hardware/realtek" name="android_hardware_realtek" groups="device,pdk" remote="rise" revision="android-17" />
-
-  <!-- minigbm: RISE fork (gbm_mesa + dma_heap + runtime backend selection) -->
-  <remove-project name="platform/external/minigbm" />
-  <project path="external/minigbm" name="android_external_minigbm" groups="pdk" remote="rise" revision="android-17" />
-
-  <!-- build/soong: RISE fork (K3 X100 and A210 riscv64 variants) -->
-  <remove-project name="platform/build/soong" />
-  <project path="build/soong" name="android_build_soong" groups="pdk,tradefed,sysui-studio" remote="rise" revision="android-17" >
-    <linkfile src="root.bp" dest="Android.bp" />
-    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
-  </project>
-
-  <!-- build/blueprint: RISE fork (collect freed module memory before writing
-       build files; cuts the soong_build analysis peak, companion to the soong
-       GOMEMLIMIT commit). Wired into the manifest as of Android 17 - on
-       android-16 this fork was only ever applied by hand. -->
-  <remove-project name="platform/build/blueprint" />
-  <project path="build/blueprint" name="android_build_blueprint" groups="pdk,tradefed" remote="rise" revision="android-17" />
-
-  <!-- SpacemiT K3 and Alibaba A210 devices, kernel prebuilts and firmware. -->
-  <project path="device/rise" name="k3-android_device_rise" groups="device,pdk" remote="dc" revision="fml13v05-android17" />
-  <project path="vendor/rise" name="k3-android_vendor_rise" groups="device,pdk" remote="dc" revision="fml13v05-android17" />
-
-  <!-- repo does not fetch Git LFS payloads, so a fresh checkout keeps the
-       WebView APK as its pointer text and signapk fails on it. The hook in
-       device/rise pulls them once the sync is done. -->
-  <repo-hooks in-project="k3-android_device_rise" enabled-list="post-sync" />
 </manifest>

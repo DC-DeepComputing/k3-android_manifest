@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
   <remote  name="aosp" fetch="https://android.googlesource.com/" review="https://android-review.googlesource.com/"/>
-  <remote name="rise" fetch="https://github.com/riseproject-dev/"/>
+  <remote name="eswin" fetch="https://github.com/eswincomputing/"/>
   <default revision="main-kernel" remote="aosp" sync-j="4"/>
 
   <superproject name="kernel/superproject" remote="aosp" revision="common-android-mainline"/>
@@ -10,7 +10,7 @@
     <linkfile src="kleaf/bazel.sh" dest="tools/bazel"/>
     <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="MODULE.bazel"/>
   </project>
-  <project path="common" name="kernel/common" revision="android-mainline"/>
+  <project path="common" name="kernel/common" revision="android-mainline-riscv64"/>
   <project revision="86ef5efc7d6534d8eb75c732c852a5bd53acff07" upstream="android-mainline" path="common-modules/wonder" name="kernel/common-modules/wonder"/>
   <project revision="0bca2e6828253df407d2b89aaeddfc69c04076e2" upstream="main-kernel" path="common-modules/trusty" name="kernel/common-modules/trusty"/>
   <project revision="b60d02ededa36fa61beebf564386be197f6ee61a" upstream="main-kernel" path="common-modules/virtio-media" name="platform/external/virtio-media"/>
@@ -82,11 +82,5 @@
   <project revision="083aa5efe67a40d8c300bfd02293659341975042" upstream="main-kernel" path="prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9" name="platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9" clone-depth="1" />
   <project revision="317f01f3deebab8f1e0630e7bd905209e1e4e6b6" upstream="main-kernel" path="prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9" name="platform/prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9" clone-depth="1" />
   <project revision="ab74f226c9b41ae7a1084318c8bf8efbb6597588" upstream="u-boot-mainline" path="u-boot" name="platform/external/u-boot" />
-  <remove-project name="kernel/common" />
-  <project path="common" name="android_kernel_common" remote="rise" revision="android-mainline-alibaba"/>
-
-  <remove-project name="kernel/devices/google/raviole" />
-  <project path="devices/rise" name="android_kernel_device" remote="rise" revision="android-17">
-    <linkfile src="alibaba/a210/device.bazelrc" dest="device.bazelrc"/>
-  </project>
+  <!-- ESWIN: kernel/common uses android-mainline-riscv64 (see above). -->
 </manifest>
